@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santé algérienne</title>
+    <script language="JavaScript1.2">
+        var message = "Welcome to our website"
+        var message = message + "          "
+        i = "0"
+        var temptitle = ""
+        var speed = "150"
+
+        function titler() {
+            if (!document.all && !document.getElementById)
+                return
+            document.title = temptitle + message.charAt(i)
+            temptitle = temptitle + message.charAt(i)
+            i++
+            if (i == message.length) {
+                i = "0"
+                temptitle = ""
+            }
+            setTimeout("titler()", speed)
+        }
+
+        window.onload = titler
+    </script>
+    <link rel="stylesheet" href="../static/style1.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+
+
+<body>
+      <!-- La navbar -->
+      <div class="container">
+        <header>
+            <nav class="navbar" id="navbar">
+                <div class="liens">
+
+                    <ul class="listnav">
+                        <a href="indexuser.html"><img src="../static/images/logo2.jpg" alt=""></a>
+                        <li class="product"><a href="#home">Home</a></li>
+                        <li class="product"><a href="#about">About</a></li>
+                        <li class="product"> <a href="{{ url_for('contuct') }}">Contact</a></li>
+                        <li class="product"><a class="prodd" href="http://127.0.0.1:5000">Product</a></li>
+						
+                    </ul>
+                </div>
+
+               
+                <li class="product"> <a href="{{ url_for('login') }}"><h2>Login</h2></a></li> 
+            </nav>
+        </header>
+
+        <section class="home" id="home">
+
+            <div class="content">
+               
+                    <h3>
+                        Welcome to our websie !
+                    </h3>
+                    <p class="mini">
+                        In this website you will find all kind of products
+                    </p>
+                
+            </div>
+
+        </section>
+
+
+ <!-- 
+        <section class="product" id="products">
+            <h1 class="heading">featured products</h1>
+            <div class="box-container">
+
+                <div class="box" id="product1">
+                    <img src="images/img1.jpg">
+                    <h3>Product1</h3>
+                    <div class="icons">
+                        
+                        <a href="html/product1.html" class="fas fa-eye"></a>
+                        
+                    </div>
+                </div>
+                
+                <div class="box" id="product2">
+                    <img src="images/img2.jpg">
+                    <h3>Product2</h3>
+                    <div class="icons">
+                        <a href="html/product2.html" class="fas fa-eye"></a>
+                    </div>
+                </div>
+                
+                <div class="box" id="product3">
+                    <img src="images/img3.jpg">
+                    <h3>Product3</h3>
+                    <div class="icons">
+                        <a href="html/product3.html" class="fas fa-eye"></a>
+                    </div>
+                </div>
+
+            </div>
+            <a href="http://127.0.0.1:5000"><button class="btn">discover more</button></a>
+
+
+        </section>
+
+-->
+
+
+        <section class="about" id="about">
+
+            <h1 class="heading">about us</h1>
+    
+            <div class="row">
+    
+                <div class="image">
+                    <img src="../static/images/about-img.jpg" alt="">
+                </div>
+    
+                <div class="content">
+                    <h3>why choose us?</h3>
+                    <p> En tant que guide pour la direction de la santé publique algérienne, nous offrons des informations fiables, des analyses pointues et des solutions novatrices. Notre équipe d'experts chevronnés est déterminée à résoudre les défis complexes liés à la santé de la population. Nous croyons en l'importance de l'accès à une information précise pour renforcer le système de santé. Notre engagement se traduit par la fourniture de données actuelles, de conseils éclairés et de perspectives avant-gardistes. 
+                        
+                        Ensemble, nous façonnons l'avenir de la santé publique en Algérie. Explorez nos ressources et rejoignez-nous dans cette mission pour édifier une société plus saine et plus résiliente. Votre santé est notre priorité.
+                     </p>
+                     
+                  
+                </div>
+    
+            </div>
+    
+        </section>
+
+     <!-- footer section  -->
+
+    <section class="footer">
+
+        <div class="box-container">
+
+            <div class="box">
+                <img src="images/logo.png" alt="">
+                <p> Explorez nos ressources et rejoignez-nous dans cette mission pour édifier une société plus saine et plus résiliente. Votre santé est notre priorité.</p>
+            </div>
+
+            <div class="box">
+                <h2>contact details</h2>
+                <p> <i class="fas fa-phone"></i> +123-456-7890. </p>
+                <p> <i class="fas fa-envelope"></i> example@gmail.com </p>
+                <p> <i class="fas fa-map-marker-alt"></i> Tizi-Ouzou, Tigzirt - 123456. </p>
+            </div>
+
+            <div class="box">
+                <h2>follow us</h2>
+                <a href="#" class="fab fa-youtube"></a>
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+            </div>
+
+        </div>
+
+        <h1 class="credit"> created by <span>Meli</span> | all rights reserved! </h1>
+
+    </section>
+
+    <!-- scroll top  -->
+    <a href="#home" class="fas fa-arrow-up" id="scroll-top"></a>
+
+
+
+
+
+<script>
+    $(document).ready(function(){
+
+$('#menu').click(function(){
+
+    $(this).toggleClass('fa-times');
+    $('.navbar').toggleClass('nav-toggle');
+
+});
+
+$(window).on('load scroll',function(){
+
+  $('#menu').removeClass('fa-times');
+  $('.navbar').removeClass('nav-toggle');
+
+  if($(window).scrollTop() > 0){
+    $('#scroll-top').show();
+  }else{
+    $('#scroll-top').hide();
+  }
+
+});
+
+// smooth scrolling 
+
+$('a[href*="#"]').on('click',function(e){
+
+  e.preventDefault();
+
+  $('html, body').animate({
+
+    scrollTop : $($(this).attr('href')).offset().top,
+
+  },
+    500,
+    'linear'
+  );
+
+});
+
+});
+</script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+		<script src="../static/search.js" language="Javascript"></script>
+		<script src="../static/Script1.js"></script>
+    </div>
+
+</body>
+
+</html>

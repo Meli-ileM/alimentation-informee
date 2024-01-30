@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Produit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="../static/styledetailprod.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+</head>
+
+<body class="product-details">
+    <li class="product-image"> <a href="http://127.0.0.1:5000"><h2>Retour</h2></a></li>
+    <h1 class="product-title">Détails du Produit</h1>
+    <img src="{{ url_for('static', filename='uploads/' + product[6]) }}" alt="Product Image">
+    <h3 class="product-name">{{ product[1] }}</h3>
+    <p class="product-description">{{ product[2] }}</p>
+    <p class="product-component">Composants : {{ product[3] }}</p>
+    <p class="product-positive">Points positifs : {{ product[4] }}</p>
+    <p class="product-negative">Points négatifs : {{ product[5] }}</p>
+</body>
+
+</html>

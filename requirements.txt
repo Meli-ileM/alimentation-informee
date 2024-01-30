@@ -1,0 +1,6 @@
+Flask
+Flask-Login
+PyMySQL
+Werkzeug
+pytest
+locust

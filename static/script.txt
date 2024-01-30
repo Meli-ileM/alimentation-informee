@@ -1,0 +1,42 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector('form');
+    const productName = document.getElementById("name");
+    const productCategory = document.getElementById("productCategory"); // Utiliser le bon ID
+    const productDescription = document.getElementById("description"); // Utiliser l'ID correct
+    const productImage = document.getElementById("productImage");
+
+    function validateFields() {
+        if (!productName.value.trim() || !productCategory.value.trim() || !productDescription.value.trim() || !productImage.value.trim()) {
+            Swal.fire({
+                title: "Erreur!",
+                text: "Veuillez remplir tous les champs du formulaire.",
+                icon: "error"
+            });
+            return false; // Indique que la validation a échoué
+        }
+        return true; // Indique que la validation a réussi
+    }
+
+    function addProduct() {
+        if (!validateFields()) {
+            return; // Arrête l'exécution de la fonction si la validation échoue
+        }
+
+        // Ajoutez ici le code pour envoyer les données du produit à votre backend
+
+        Swal.fire({
+            title: "Succès!",
+            text: "Le produit a été ajouté avec succès!",
+            icon: "success"
+        });
+
+        // Vous pouvez réinitialiser le formulaire si nécessaire
+        // form.reset();
+    }
+
+    // Utiliser le bon événement pour le bouton
+    document.getElementById("addProductBtn").addEventListener("click", function (e) {
+        e.preventDefault();
+        addProduct();
+    });
+});

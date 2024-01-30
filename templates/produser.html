@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="../static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <title>Produits</title>
+
+</head>
+
+
+<body>
+    <!-- La navbar -->
+    <div class="container">
+        <header>
+            <nav class="navbar" id="navbar">
+                <div class="liens">
+
+                    <ul class="listnav">
+                        <a href="indexuser.html"><img src="../static/images/logo2.jpg" alt=""></a>
+                        <li class="product"> <a href="{{ url_for('indexadmin') }}">Home</a></li>
+                       
+                    </ul>
+                </div>
+
+                <div class="recherche">
+                    <form action="" method="POST">
+                        <input type="text" name="nom"  id="nom" placeholder="Recherche..." spellcheck="true"
+                            autocomplete="off" />
+                        <button type="submit" style="cursor: pointer;">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+
+
+
+            </nav>
+        </header>
+<!-- 
+        {% if prod is not none %}
+           {% if prod|length == 0 %}
+             <p>Aucun produit ne correspond a la recherche</p>
+           {% else %}
+              <p>Voici les produits:</p>
+              {% for product in prod %}
+              <div class="box">
+                  <img src="">
+                  <h3> {{ product[0] }} </h3>
+                  <p> {{ product[1] }} </p>
+                  <div class="icons">
+                      <a href="#" class="fas fa-eye"></a>
+                  </div>
+
+              </div>
+              {% endfor %}
+            {% endif %}
+        {% endif %} 
+
+ -->
+        <section class="product" id="product">
+            <h1 class="heading">Liste des produits</h1>
+            <div class="box-container">
+               <!-- pour chaque produits retourné par la fonction get all products on affiche comme suit:  -->
+               {% for product in products %}
+                    <div class="box">
+                       
+                        <img src="{{ url_for('static', filename='uploads/' + product[6]) }}" alt="Product Image">
+               
+
+                        <h3>{{ product[1] }}</h3>
+                        <p>{{ product[2] }}</p>
+                        <div class="icons">
+                            <a href="{{ url_for('product_details', product_id=product[0]) }}" class="fas fa-eye"></a>
+                        </div>
+                    </div>
+                {% endfor %}
+                
+      
+    
+    
+</section>
+                
+            </div>
+        </section>
+
+
+        <script src="{{ url_for('static', filename='app.js') }}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+      
+       
+</body>
+
+</html>
+
+

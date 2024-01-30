@@ -1,0 +1,121 @@
+
+:root{
+    --green:#0d6d63; 
+}
+
+*{
+    margin:0; padding:0;
+    box-sizing: border-box;
+    outline: none; border:none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: all .3s cubic-bezier(.38,1.15,.7,1.12);
+    font-weight: normal;
+    font-family: cursive;
+}
+
+
+
+html{
+    font-size: 62.5%;
+    overflow-x: hidden;
+}
+
+html::-webkit-scrollbar{
+    width:1.3rem;
+}
+
+html::-webkit-scrollbar-track{
+   background:#eee;
+}
+
+html::-webkit-scrollbar-thumb{
+    background:var(--green);
+}
+
+.product-image {
+    max-width: 100%;
+    max-height: 10px; 
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.product-details {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 800px;
+    margin: 400px auto;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+.product-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 15px;
+    
+}
+
+.product-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-name {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+    width: 100%;
+    padding:1.5rem;
+    font-size: 1.5rem;
+    border:.1rem solid rgba(0,0,0,.1);
+}
+
+.product-description {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 15px;
+    width: 100%;
+    padding:1.5rem;
+    font-size: 1.5rem;
+    border:.1rem solid rgba(0,0,0,.1);
+    overflow-wrap: break-word;
+}
+
+.product-component,
+.product-positive,
+.product-negative {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 10px;
+    width: 100%;
+    padding:1.5rem;
+    font-size: 1.5rem;
+    border:.1rem solid rgba(0,0,0,.1);
+    overflow-wrap: break-word;
+}
+
+.product-component::before,
+.product-positive::before,
+.product-negative::before {
+    content: '\2022'; /* Utilise un point comme puce */
+    margin-right: 5px;
+    color: #0d6d63; /* Couleur vert foncé */
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Ajouter produit</title>
+
+    <!-- font awesome cdn link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="../static/Ajou_pro.css">
+</head>
+<body>
+
+<!--   -->
+<section class="contact" id="contact">
+    <li class="product"> <a href="{{ url_for('indexadmin') }}"><h2>Retour</h2></a></li>
+    <h1 class="heading">Ajouter Produit</h1>
+
+    <div class="row">
+
+        <form action="/add" method="POST" enctype="multipart/form-data">
+
+            <div class="inputBox">
+                <h3>Nom produit</h3>
+                <input type="text" placeholder="Nom de produit" name="nom_prod">
+            </div>
+            <div class="inputBox">
+                <h3>Description</h3>
+                <textarea name="description" cols="30" rows="10" placeholder="Description de produit"></textarea>
+            </div>
+        
+            <div class="inputBox">
+                <h3>Composants</h3>
+                <input type="text" placeholder="Ingrédients de produit" name="composant">
+            </div>
+            <div class="inputBox">
+                <h3>Points positifs</h3>
+                <input type="text" placeholder="Points positifs" name="pointpositif">
+            </div>
+            <div class="inputBox">
+                <h3>Points négatifs</h3>
+                <input type="text" placeholder="Points négatifs" name="pointnegatif">
+            </div>
+            <div class="inputBox">
+                <h3>Image du produit</h3>
+                <input type="file" accept="image/*" name="productImage" required>
+            </div>
+        
+            <input type="submit" value="Ajouter produit" class="btn">
+          
+        
+        </form>
+        
+
+    </div>
+    
+</section>
+
+<script src="https://smtpjs.com/v3/smtp.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="script.js"></script>
+<!-- -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
